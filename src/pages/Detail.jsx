@@ -97,13 +97,13 @@ function Detail() {
       </h1>
 
       {/* Sprites */}
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
         {spriteList.length > 0 ? (
           spriteList.map((src, i) => (
             <img key={i} src={src} alt={`${pokemon.name} sprite`} width={96} height={96} />
           ))
         ) : pokemon.sprite ? (
-          <img src={pokemon.sprite} alt={pokemon.name} width={96} height={96} />
+          <img src={pokemon.sprite} alt={pokemon.name} width={96} height={96} style={{ display: 'block', margin: '0 auto' }} />
         ) : null}
       </div>
 
@@ -116,7 +116,7 @@ function Detail() {
       )}
 
       {/* Description */}
-      <p style={{ marginTop: '16px', fontStyle: 'italic' }}>{description}</p>
+      <p style={{ marginTop: '16px', fontStyle: 'italic', textAlign: 'center' }}>{description}</p>
 
       {/* Basic info */}
       <table style={{ marginTop: '16px', borderCollapse: 'collapse', width: '100%' }}>
