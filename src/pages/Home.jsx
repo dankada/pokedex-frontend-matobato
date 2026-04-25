@@ -61,35 +61,39 @@ function Home() {
         marginTop: '24px',
       }}>
         {pokemonList.map(pokemon => (
-          <div
-            key={pokemon.id}
-            onClick={() => navigate(`/pokemon/${pokemon.id}`)}
-            style={{
-              border: '1px solid #ccc',
-              borderRadius: '8px',
-              padding: '12px',
-              textAlign: 'center',
-              cursor: 'pointer',
-            }}
-          >
-            <img
-              src={
-                pokemon.sprites?.front_default ||
-                pokemon.sprite ||
-                'https://placehold.co/96x96?text=?'
-              }
-              alt={pokemon.name}
-              width={80}
-              height={80}
-            />
-            <p style={{ textTransform: 'capitalize', margin: '4px 0 0' }}>
-              {pokemon.name}
-            </p>
-            {pokemon.isCustom && (
-              <span style={{ fontSize: '11px', color: '#2563eb' }}>Custom</span>
-            )}
-          </div>
-        ))}
+  <div
+    key={pokemon.id}
+    onClick={() => navigate(`/pokemon/${pokemon.id}`)}
+    style={{
+      border: '1px solid #ccc',
+      borderRadius: '8px',
+      padding: '12px',
+      textAlign: 'center',
+      cursor: 'pointer',
+    }}
+  >
+    {/* Fixed size image box so cards stay uniform */}
+    <div style={{ width: 80, height: 80, margin: '0 auto' }}>
+      <img
+        src={
+          pokemon.sprites?.front_default ||
+          pokemon.sprite ||
+          'https://placehold.co/80x80?text=?'
+        }
+        alt={pokemon.name}
+        width={80}
+        height={80}
+        style={{ objectFit: 'contain' }}
+      />
+    </div>
+    <p style={{ textTransform: 'capitalize', margin: '4px 0 0' }}>
+      {pokemon.name}
+    </p>
+    {pokemon.isCustom && (
+      <span style={{ fontSize: '11px', color: '#2563eb' }}>Custom</span>
+    )}
+  </div>
+))}
       </div>
     </div>
   );
