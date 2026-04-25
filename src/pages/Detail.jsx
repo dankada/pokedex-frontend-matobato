@@ -20,6 +20,7 @@ function Detail() {
           setPokemon(custom);
           setDescription(custom.description || 'No description.');
           setLoading(false);
+          
           return;
         }
 
@@ -84,7 +85,9 @@ function Detail() {
   const cryUrl = pokemon.cries?.latest;
 
   return (
-    <div style={{ padding: '24px', maxWidth: '600px', margin: '0 auto' }}>
+    
+    <div style={{ padding: '24px', maxWidth: '600px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
+      
       <button onClick={() => navigate('/')}>&larr; Back</button>
 
       <h1 style={{ textTransform: 'capitalize', marginTop: '16px' }}>
@@ -97,14 +100,22 @@ function Detail() {
       </h1>
 
       {/* Sprites */}
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
-        {spriteList.length > 0 ? (
-          spriteList.map((src, i) => (
-            <img key={i} src={src} alt={`${pokemon.name} sprite`} width={96} height={96} />
-          ))
-        ) : pokemon.sprite ? (
-          <img src={pokemon.sprite} alt={pokemon.name} width={96} height={96} style={{ display: 'block', margin: '0 auto' }} />
-        ) : null}
+      <div style={{ textAlign: 'center', margin: '16px 0' }}>
+        {(() => {
+          const imgs = [
+            pokemon.sprites?.front_default,
+            pokemon.sprites?.back_default,
+            pokemon.sprites?.front_shiny,
+            pokemon.sprites?.back_shiny,
+            pokemon.sprite,
+          ].filter(Boolean);
+
+          if (imgs.length === 0) return null;
+
+          return imgs.map((src, i) => (
+            <img key={i} src={src} alt={pokemon.name} width={96} height={96} style={{ objectFit: 'contain' }} />
+          ));
+        })()}
       </div>
 
       {/* Cry audio */}
@@ -176,5 +187,6 @@ function Detail() {
     </div>
   );
 }
+
 
 export default Detail;

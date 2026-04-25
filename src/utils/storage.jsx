@@ -13,6 +13,7 @@ export function addCustomPokemon(pokemon) {
     ...pokemon,
     id: `custom_${Date.now()}`,
     isCustom: true,
+    sprites: pokemon.sprites || { front_default: pokemon.sprite || null },
   };
   list.push(newEntry);
   localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));

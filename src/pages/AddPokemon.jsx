@@ -55,7 +55,7 @@ function AddPokemon() {
       height: Number(form.height),
       weight: Number(form.weight),
       base_experience: Number(form.base_experience),
-      sprite: form.sprite,
+      sprites: { front_default: form.sprite || null },
       abilities,
       stats: formatted_stats,
     });
